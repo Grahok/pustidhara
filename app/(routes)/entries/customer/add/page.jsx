@@ -108,6 +108,7 @@ const customerEntrySchema = z.object({
   courierTax: z.coerce.number().nonnegative(),
   overallDiscount: z.coerce.number().nonnegative(),
   note: z.string(),
+  addNoteInInvoice: z.boolean().default(false),
   message: z.string().optional(),
   entrySource: z.enum(ENTRY_SOURCES),
 });
@@ -161,6 +162,7 @@ export default function AddCustomerEntryPage() {
       courierTax: "",
       overallDiscount: "",
       note: "",
+      addNoteInInvoice: false,
       message: "",
       entrySource: ENTRY_SOURCES[ENTRY_SOURCES.length - 1],
       sendToSteadfast: true,
@@ -378,6 +380,7 @@ export default function AddCustomerEntryPage() {
         courierTax: "",
         overallDiscount: "",
         note: "",
+        addNoteInInvoice: false,
         message: "",
         entrySource: ENTRY_SOURCES[ENTRY_SOURCES.length - 1],
         sendToSteadfast: true,
@@ -1122,7 +1125,7 @@ export default function AddCustomerEntryPage() {
                   Order Note
                 </CardTitle>
               </CardHeader>
-              <CardContent>
+              <CardContent className="flex flex-col gap-3">
                 <FormField
                   control={form.control}
                   name="note"
@@ -1146,6 +1149,24 @@ export default function AddCustomerEntryPage() {
                           {...field}
                         />
                       </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="addNoteInInvoice"
+                  render={({ field }) => (
+                    <FormItem className="flex flex-row items-center gap-2.5 space-y-0 pt-1">
+                      <FormControl>
+                        <Checkbox
+                          checked={field.value}
+                          onCheckedChange={field.onChange}
+                        />
+                      </FormControl>
+                      <FormLabel className="text-sm font-medium cursor-pointer">
+                        Add in Invoice
+                      </FormLabel>
                       <FormMessage />
                     </FormItem>
                   )}

@@ -110,7 +110,7 @@ export function DataTable({ data = [], pagination, filters }) {
   const paginationState = useMemo(
     () => ({
       pageIndex: Math.max((pagination?.page || 1) - 1, 0),
-      pageSize: pagination?.itemsPerPage || 20,
+      pageSize: pagination?.itemsPerPage || 50,
     }),
     [pagination?.page, pagination?.itemsPerPage]
   );

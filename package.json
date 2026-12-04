@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "backfill:add-note-in-invoice": "node scripts/backfillAddNoteInInvoice.mjs"
   },
   "dependencies": {
     "@date-fns/tz": "^1.2.0",

@@ -1,3 +1,4 @@
+import { Checkbox } from "@/components/ui/checkbox";
 import { SHIPPING_METHODS } from "@/constants/shippingMethods";
 
 export default function SummarySection({
@@ -12,6 +13,8 @@ export default function SummarySection({
   setOtherCost,
   note,
   setNote,
+  addNoteInInvoice,
+  setAddNoteInInvoice,
   courierTax,
   setCourierTax,
   overallDiscount,
@@ -105,6 +108,22 @@ export default function SummarySection({
             className="w-full p-2 border rounded disabled:bg-gray-100 disabled:cursor-not-allowed"
             disabled={!isEditable}
           ></textarea>
+          <div className="mt-2 flex items-center gap-2">
+            <Checkbox
+              id="addNoteInInvoice"
+              checked={Boolean(addNoteInInvoice)}
+              onCheckedChange={(checked) =>
+                setAddNoteInInvoice(Boolean(checked))
+              }
+              disabled={!isEditable}
+            />
+            <label
+              htmlFor="addNoteInInvoice"
+              className="text-sm cursor-pointer select-none"
+            >
+              Add in Invoice
+            </label>
+          </div>
         </div>
       </div>
 

@@ -37,6 +37,7 @@ const customerEntrySchema = new mongoose.Schema(
     courierTax: { type: Number, default: 0 },
     overallDiscount: { type: Number, default: 0 },
     note: { type: String, default: "" },
+    addNoteInInvoice: { type: Boolean, default: false },
 
     // Calculated fields (write-once at submission)
     subtotal: { type: Number, default: 0 },

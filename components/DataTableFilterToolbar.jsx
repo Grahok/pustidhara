@@ -121,7 +121,7 @@ export default function DataTableToolbar({
             className="pl-8.5 pr-8 h-9 text-sm w-full bg-background"
             type="search"
             name="search"
-            placeholder="Search customer, phone, address..."
+            placeholder="Search customer, phone, address, product..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />

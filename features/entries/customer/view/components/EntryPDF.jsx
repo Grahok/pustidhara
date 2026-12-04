@@ -8,6 +8,8 @@ import {
   Font,
 } from "@react-pdf/renderer";
 
+import formatDate from "@/utils/formatDate";
+
 Font.register({
   family: "SolaimanLipi",
   fonts: [
@@ -24,146 +26,386 @@ Font.register({
 
 const styles = StyleSheet.create({
   page: {
-    padding: 15,
-    fontSize: 8.25,
+    padding: 18,
+    fontSize: 8.5,
     fontFamily: "SolaimanLipi",
     flexDirection: "row",
+    backgroundColor: "#f8faf8",
   },
+
   half: {
     flex: 1,
-    paddingHorizontal: 15,
+    minWidth: 0,
+    paddingHorizontal: 12,
     flexDirection: "column",
   },
+
   divider: {
-    width: 0,
+    width: 1,
     borderLeftWidth: 1,
-    borderLeftColor: "#333",
+    borderLeftColor: "#bdcbc5",
+    marginHorizontal: 3,
   },
+
+  // Header
   header: {
     flexDirection: "row",
     justifyContent: "space-between",
-    alignItems: "flex-start",
-    gap: 3.75,
+    alignItems: "center",
+    marginBottom: 8,
+    borderBottomWidth: 1,
+    borderBottomColor: "#1f625b",
   },
+
   logoSection: {
+    flex: 1,
+    minWidth: 0,
     flexDirection: "row",
     alignItems: "center",
-    marginBottom: 12,
-    paddingBottom: 12,
-    borderBottomWidth: 1.5,
-    borderBottomColor: "#333",
+    paddingBottom: 7,
   },
+
   logo: {
-    width: 37.5,
-    height: 37.5,
-    marginRight: 9,
+    width: 34,
+    height: 34,
+    marginRight: 8,
   },
+
   brandName: {
-    fontSize: 16.5,
+    fontSize: 15,
     fontWeight: "bold",
+    color: "#173a3a",
   },
+
   contactSection: {
-    marginTop: 3,
+    marginTop: 2,
+    flexShrink: 1,
   },
+
   contactRow: {
     flexDirection: "row",
-    marginTop: 1.5,
+    alignItems: "flex-start",
+    marginTop: 1,
   },
+
   contactLabel: {
-    fontSize: 6.75,
-    color: "#4a4a4a",
+    fontSize: 8,
+    color: "#596b68",
+    flexShrink: 0,
   },
+
   contactValue: {
-    fontSize: 6.75,
-    color: "#333",
+    flex: 1,
+    minWidth: 0,
+    fontSize: 8,
+    color: "#294744",
   },
+
   copySection: {
-    paddingHorizontal: 6,
-    paddingVertical: 3,
-    borderWidth: 1,
-    borderTopColor: "#333",
-    display: "flex",
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 2,
+    backgroundColor: "#1f4d49",
     alignItems: "center",
     justifyContent: "center",
   },
-  title: {
-    fontSize: 18,
+
+  copyText: {
+    fontSize: 8,
     fontWeight: "bold",
-    marginBottom: 3,
+    color: "#ffffff",
   },
-  subtitle: {
-    fontSize: 9,
-    color: "#4a4a4a",
+
+  copyDetails: {
+    flexShrink: 0,
+    alignItems: "flex-end",
+    marginLeft: 8,
+    paddingBottom: 7,
   },
+
+  cnNumber: {
+    marginTop: 4,
+    fontSize: 16,
+    fontWeight: "bold",
+    color: "#173a3a",
+  },
+
+  // Sections
   section: {
-    marginBottom: 12,
+    marginBottom: 10,
   },
+
   sectionTitle: {
-    fontSize: 10.5,
+    fontSize: 12,
     fontWeight: "bold",
+    color: "#173a3a",
   },
+
+  infoHeading: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginTop: 2,
+    marginBottom: 6,
+    paddingHorizontal: 6,
+    paddingVertical: 5,
+    backgroundColor: "#eaf1ed",
+  },
+
+  // Customer and delivery information
+  infoRow: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    paddingVertical: 2,
+  },
+
+  infoLabel: {
+    width: 96,
+    flexShrink: 0,
+    color: "#596b68",
+    fontSize: 10,
+  },
+
+  infoValue: {
+    flex: 1,
+    minWidth: 0,
+    flexShrink: 1,
+    color: "#243e3b",
+    fontSize: 10.5,
+    lineHeight: 1.5,
+  },
+
+  // General rows
   row: {
     flexDirection: "row",
     justifyContent: "space-between",
-    paddingVertical: 3,
+    alignItems: "flex-start",
+    paddingVertical: 2.5,
   },
+
   label: {
-    color: "#4a4a4a",
+    flexShrink: 1,
+    color: "#596b68",
+    fontSize: 8,
   },
+
   value: {
-    fontWeight: "normal",
+    flexShrink: 1,
+    color: "#243e3b",
+    fontSize: 8.5,
+    textAlign: "right",
   },
-  bold: {
-    fontWeight: "bold",
-  },
+
+  // Modern product table
   table: {
-    marginTop: 6,
-    marginBottom: 12,
+    marginTop: 5,
+    marginBottom: 8,
+    overflow: "hidden",
+    borderRadius: 5,
+    borderWidth: 1,
+    borderColor: "#dce7e1",
+    backgroundColor: "#ffffff",
   },
+
   tableHeader: {
     flexDirection: "row",
-    backgroundColor: "#f5f5f5",
-    padding: 6,
-    borderBottomWidth: 1,
-    borderBottomColor: "#ddd",
+    alignItems: "center",
+    backgroundColor: "#1f4d49",
+    paddingVertical: 8,
+    paddingHorizontal: 7,
   },
+
   tableRow: {
     flexDirection: "row",
-    padding: 6,
+    alignItems: "flex-start",
+    minHeight: 29,
+    paddingVertical: 7,
+    paddingHorizontal: 7,
     borderBottomWidth: 1,
-    borderBottomColor: "#eee",
+    borderBottomColor: "#edf2ef",
   },
-  col1: { width: "60%" },
-  col2: { width: "5%", textAlign: "center" },
-  col3: { width: "17.5%", textAlign: "right" },
-  col4: { width: "17.5%", textAlign: "right" },
-  col5: { width: "17.5%", textAlign: "right" },
+
+  tableRowAlt: {
+    backgroundColor: "#f5f8f6",
+  },
+
+  // Table columns
+  col0: {
+    width: "5%",
+    flexShrink: 0,
+    textAlign: "center",
+  },
+
+  col1: {
+    width: "37%",
+    minWidth: 0,
+    flexShrink: 1,
+    paddingRight: 3,
+  },
+
+  col2: {
+    width: "9%",
+    flexShrink: 1,
+    textAlign: "center",
+  },
+
+  col3: {
+    width: "15%",
+    minWidth: 0,
+    flexShrink: 1,
+    textAlign: "right",
+    paddingRight: 3,
+  },
+
+  col4: {
+    width: "17%",
+    minWidth: 0,
+    flexShrink: 1,
+    textAlign: "right",
+    paddingRight: 3,
+  },
+
+  col5: {
+    width: "17%",
+    minWidth: 0,
+    flexShrink: 1,
+    textAlign: "right",
+  },
+
   headerText: {
     fontWeight: "bold",
     fontSize: 7.5,
+    color: "#ffffff",
+    flexShrink: 1,
+    minWidth: 0,
   },
+
+  tableCell: {
+    fontSize: 8,
+    color: "#294744",
+    flexShrink: 1,
+    minWidth: 0,
+    lineHeight: 1.4,
+  },
+
+  tableIndex: {
+    fontSize: 7.5,
+    color: "#84958e",
+  },
+
+  tableTotal: {
+    fontWeight: "bold",
+    color: "#173a3a",
+  },
+
+  tableFooter: {
+    backgroundColor: "#eaf1ed",
+    paddingVertical: 6,
+    paddingHorizontal: 7,
+    borderTopWidth: 1,
+    borderTopColor: "#d5e2da",
+  },
+
+  // Grand total
   totalSection: {
-    marginTop: 6,
-    paddingTop: 6,
-    borderTopWidth: 1.5,
-    borderTopColor: "#333",
+    marginTop: 3,
+    paddingTop: 5,
+    paddingHorizontal: 6,
+    borderTopWidth: 1,
+    borderTopColor: "#1f625b",
+    backgroundColor: "#eaf1ed",
   },
+
+  totalLabel: {
+    fontSize: 9,
+    fontWeight: "bold",
+    color: "#173a3a",
+  },
+
+  totalValue: {
+    fontSize: 10,
+    fontWeight: "bold",
+    color: "#173a3a",
+  },
+
+  // Order status
   statusBadge: {
     paddingHorizontal: 6,
-    paddingVertical: 3,
-    borderRadius: 3,
+    paddingVertical: 2,
+    borderRadius: 8,
     alignSelf: "flex-start",
   },
+
   statusText: {
     fontSize: 7.5,
     fontWeight: "bold",
   },
-  twoColumns: {
-    flexDirection: "row",
-    gap: 15,
+
+  // Order note
+  noteSection: {
+    marginBottom: 10,
+    paddingHorizontal: 8,
+    paddingVertical: 6,
+    borderRadius: 4,
+    borderWidth: 1,
+    borderColor: "#dce7e1",
+    backgroundColor: "#f5f8f6",
   },
-  column: {
-    flex: 1,
+
+  noteLabel: {
+    fontSize: 8,
+    fontWeight: "bold",
+    color: "#173a3a",
+    marginBottom: 2,
+  },
+
+  noteText: {
+    fontSize: 8.5,
+    color: "#243e3b",
+    lineHeight: 1.4,
+  },
+
+  // Footer
+  footer: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "flex-end",
+    marginTop: "auto",
+    marginBottom: 6,
+  },
+
+  generatedAt: {
+    paddingTop: 4,
+    alignSelf: "flex-start",
+    borderTopWidth: 1,
+    borderTopColor: "#9bada6",
+    flexShrink: 1,
+  },
+
+  generatedAtText: {
+    fontSize: 7,
+    color: "#84958e",
+  },
+
+  generatedAtValue: {
+    fontSize: 7.5,
+    fontWeight: "bold",
+    color: "#294744",
+  },
+
+  signature: {
+    paddingTop: 4,
+    width: 82,
+    flexShrink: 0,
+    alignSelf: "flex-end",
+    alignItems: "center",
+    borderTopWidth: 1,
+    borderTopColor: "#9bada6",
+  },
+
+  signatureText: {
+    fontSize: 8,
+    color: "#596b68",
   },
 });
 
@@ -178,207 +420,396 @@ const SITE_NAME = "Pustidhara";
 const CONTACT_MOBILE = process.env.NEXT_PUBLIC_CONTACT_MOBILE_NUMBER;
 const CONTACT_ADDRESS = process.env.NEXT_PUBLIC_CONTACT_ADDRESS;
 
-/*
-function formatCurrency(amount) {
-  return new Intl.NumberFormat("bn-BD", {
-    style: "currency",
-    currency: "BDT",
-    maximumFractionDigits: 0,
-  }).format(amount);
-}
-  */
+// Date formatter
+function formatOrderDate(orderDate) {
+  if (!orderDate) {
+    return "N/A";
+  }
 
-function formatDate(date) {
-  return new Intl.DateTimeFormat("en-US", {
-    year: "numeric",
+  if (
+    typeof orderDate === "string" &&
+    /^\d{4}-\d{2}-\d{2}$/.test(orderDate)
+  ) {
+    const [year, month, day] = orderDate.split("-");
+    return `${day}/${month}/${year}`;
+  }
+
+  const formatted = formatDate(orderDate);
+
+  if (!formatted || formatted === "Invalid Date") {
+    return "N/A";
+  }
+
+  return formatted;
+}
+
+// Generated timestamp (Bangladesh time)
+function getGeneratedAt() {
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "2-digit",
     month: "short",
-    day: "numeric",
+    year: "numeric",
     hour: "2-digit",
     minute: "2-digit",
-  }).format(new Date(date));
+    hour12: true,
+    timeZone: "Asia/Dhaka",
+  }).format(new Date());
 }
 
+// Main PDF component
 export default function EntryPDF({ entry }) {
   if (!entry) {
     return null;
   }
 
+  // Calculate once so both copies have the same timestamp
+  const generatedAt = getGeneratedAt();
+
   return (
     <Document>
-      <Page size="A4" orientation="landscape" style={styles.page}>
-        <EntryPDFContent entry={entry} isCustomerCopy={true} />
+      <Page
+        size="A4"
+        orientation="landscape"
+        style={styles.page}
+      >
+        <EntryPDFContent
+          entry={entry}
+          isCustomerCopy={true}
+          generatedAt={generatedAt}
+        />
+
         <View style={styles.divider} />
-        <EntryPDFContent entry={entry} isCustomerCopy={false} />
+
+        <EntryPDFContent
+          entry={entry}
+          isCustomerCopy={false}
+          generatedAt={generatedAt}
+        />
       </Page>
     </Document>
   );
 }
 
-function EntryPDFContent({ entry, isCustomerCopy }) {
+// Individual copy component
+function EntryPDFContent({
+  entry,
+  isCustomerCopy,
+  generatedAt,
+}) {
   const status = statusConfig[entry.orderStatus] || {
     bg: "#f3f4f6",
     color: "#374151",
   };
 
+  const orderStatus = String(entry.orderStatus || "Pending");
+
+  const grandTotal =
+    Number(entry.subtotal || 0) +
+    Number(entry.shippingCustomer || 0) -
+    Number(entry.overallDiscount || 0);
+
+  const products = Array.isArray(entry.products)
+    ? entry.products
+    : [];
+
+  const trimmedNote =
+    entry.note == null ? "" : String(entry.note).trim();
+
+  const shouldShowNote =
+    entry.addNoteInInvoice === true && trimmedNote.length > 0;
+
   return (
     <View style={styles.half}>
+      {/* Header */}
       <View style={styles.header}>
         <View style={styles.logoSection}>
           <Image src="/logo.png" style={styles.logo} />
-          <View>
-            <Text style={styles.brandName}>{SITE_NAME}</Text>
+
+          <View style={{ flex: 1, minWidth: 0 }}>
+            <Text style={styles.brandName}>
+              {SITE_NAME}
+            </Text>
+
             <View style={styles.contactSection}>
               <View style={styles.contactRow}>
-                <Text style={styles.contactLabel}>Mobile: </Text>
-                <Text style={styles.contactValue}>{CONTACT_MOBILE}</Text>
+                <Text style={styles.contactLabel}>
+                  Mobile:{" "}
+                </Text>
+
+                <Text style={styles.contactValue}>
+                  {CONTACT_MOBILE || "N/A"}
+                </Text>
               </View>
+
               <View style={styles.contactRow}>
-                <Text style={styles.contactLabel}>Address: </Text>
-                <Text style={styles.contactValue}>{CONTACT_ADDRESS}</Text>
+                <Text style={styles.contactLabel}>
+                  Address:{" "}
+                </Text>
+
+                <Text style={styles.contactValue}>
+                  {CONTACT_ADDRESS || "N/A"}
+                </Text>
               </View>
             </View>
           </View>
         </View>
-        <View>
+
+        <View style={styles.copyDetails}>
           <View style={styles.copySection}>
-            <Text>{isCustomerCopy ? "Customer Copy" : "Office Copy"}</Text>
+            <Text style={styles.copyText}>
+              {isCustomerCopy
+                ? "Customer Copy"
+                : "Office Copy"}
+            </Text>
           </View>
+
           {entry.cnNumber && (
-            <Text
-              style={{
-                fontSize: 16,
-              }}
-            >
+            <Text style={styles.cnNumber}>
               {entry.cnNumber}
             </Text>
           )}
         </View>
       </View>
 
+      {/* Customer and Delivery Information */}
       <View style={styles.section}>
-        <View
-          style={{
-            flexDirection: "row",
-            justifyContent: "space-between",
-            alignItems: "flex-start",
-            marginTop: 8,
-            marginBottom: 8,
-            borderBottomWidth: 1,
-            borderBottomColor: "#ddd",
-          }}
-        >
+        <View style={styles.infoHeading}>
           <Text style={styles.sectionTitle}>
             Customer & Delivery Information
           </Text>
-          <View style={[styles.statusBadge, { backgroundColor: status.bg }]}>
-            <Text style={[styles.statusText, { color: status.color }]}>
-              {entry.orderStatus.charAt(0).toUpperCase() +
-                entry.orderStatus.slice(1)}
+
+          <View
+            style={[
+              styles.statusBadge,
+              { backgroundColor: status.bg },
+            ]}
+          >
+            <Text
+              style={[
+                styles.statusText,
+                { color: status.color },
+              ]}
+            >
+              {orderStatus.charAt(0).toUpperCase() +
+                orderStatus.slice(1)}
             </Text>
           </View>
         </View>
+
         {entry.customer && (
           <>
-            <View
-              style={{
-                flexDirection: "row",
-                gap: 3,
-                paddingVertical: 3,
-              }}
-            >
-              <Text style={styles.label}>Name:</Text>
-              <Text style={styles.value}>{entry.customer.name}</Text>
+            <View style={styles.infoRow}>
+              <Text style={styles.infoLabel}>
+                Name:
+              </Text>
+
+              <Text style={styles.infoValue}>
+                {entry.customer.name || "N/A"}
+              </Text>
             </View>
-            <View
-              style={{
-                flexDirection: "row",
-                gap: 3,
-                paddingVertical: 3,
-              }}
-            >
-              <Text style={styles.label}>Phone:</Text>
-              <Text style={styles.value}>{entry.customer.mobileNumber}</Text>
+
+            <View style={styles.infoRow}>
+              <Text style={styles.infoLabel}>
+                Phone:
+              </Text>
+
+              <Text style={styles.infoValue}>
+                {entry.customer.mobileNumber || "N/A"}
+              </Text>
             </View>
-            <View
-              style={{
-                flexDirection: "row",
-                gap: 3,
-                paddingVertical: 3,
-              }}
-            >
-              <Text style={styles.label}>Address:</Text>
-              <Text style={styles.value}>{entry.customer.address}</Text>
+
+            <View style={styles.infoRow}>
+              <Text style={styles.infoLabel}>
+                Address:
+              </Text>
+
+              <Text style={styles.infoValue}>
+                {entry.customer.address || "N/A"}
+              </Text>
             </View>
           </>
         )}
-        <View
-          style={{
-            flexDirection: "row",
-            gap: 3,
-            paddingVertical: 3,
-          }}
-        >
-          <Text style={styles.label}>Shipping Method:</Text>
-          <Text style={styles.value}>{entry.shippingMethod || "N/A"}</Text>
+
+        <View style={styles.infoRow}>
+          <Text style={styles.infoLabel}>
+            Shipping Method:
+          </Text>
+
+          <Text style={styles.infoValue}>
+            {entry.shippingMethod || "N/A"}
+          </Text>
+        </View>
+
+        <View style={styles.infoRow}>
+          <Text style={styles.infoLabel}>
+            Order Date:
+          </Text>
+
+          <Text style={styles.infoValue}>
+            {formatOrderDate(entry.orderDate)}
+          </Text>
         </View>
       </View>
 
+      {/* Product Table */}
       <View style={styles.section}>
         <View style={styles.table}>
+          {/* Table Header */}
           <View style={styles.tableHeader}>
-            <Text style={styles.col1}>Product</Text>
-            <Text style={[styles.col2, styles.headerText]}>Qty</Text>
-            <Text style={[styles.col3, styles.headerText]}>Price</Text>
-            <Text style={[styles.col4, styles.headerText]}>Discount</Text>
-            <Text style={[styles.col5, styles.headerText]}>Total</Text>
+            <Text style={[styles.col0, styles.headerText]}>
+              SL
+            </Text>
+
+            <Text style={[styles.col1, styles.headerText]}>
+              Product
+            </Text>
+
+            <Text style={[styles.col2, styles.headerText]}>
+              Qty
+            </Text>
+
+            <Text style={[styles.col3, styles.headerText]}>
+              Price
+            </Text>
+
+            <Text style={[styles.col4, styles.headerText]}>
+              Discount
+            </Text>
+
+            <Text style={[styles.col5, styles.headerText]}>
+              Total
+            </Text>
           </View>
-          {entry.products.map((item, index) => (
-            <View key={index} style={styles.tableRow}>
-              <Text style={styles.col1}>
-                {item.product?.name || `Product ${index + 1}`}
+
+          {/* Table Rows */}
+          {products.map((item, index) => (
+            <View
+              key={item.id || index}
+              style={[
+                styles.tableRow,
+                index % 2 === 1 && styles.tableRowAlt,
+              ]}
+            >
+              <Text style={[styles.col0, styles.tableIndex]}>
+                {String(index + 1).padStart(2, "0")}
               </Text>
-              <Text style={styles.col2}>{item.quantity}</Text>
-              <Text style={styles.col3}>{item.sellPrice}</Text>
-              <Text style={styles.col4}>{item.discount}</Text>
-              <Text style={styles.col5}>{item.subtotal}</Text>
+
+              <Text style={[styles.col1, styles.tableCell]}>
+                {item.product?.name ||
+                  `Product ${index + 1}`}
+              </Text>
+
+              <Text style={[styles.col2, styles.tableCell]}>
+                {item.quantity}
+              </Text>
+
+              <Text style={[styles.col3, styles.tableCell]}>
+                {item.sellPrice}
+              </Text>
+
+              <Text style={[styles.col4, styles.tableCell]}>
+                {item.discount}
+              </Text>
+
+              <Text
+                style={[
+                  styles.col5,
+                  styles.tableCell,
+                  styles.tableTotal,
+                ]}
+              >
+                {item.subtotal}
+              </Text>
             </View>
           ))}
         </View>
+
+        {/* Order Summary */}
         <View style={styles.row}>
-          <Text style={styles.label}>Subtotal</Text>
-          <Text style={styles.value}>{entry.subtotal}</Text>
-        </View>
-        <View style={styles.row}>
-          <Text style={styles.label}>Shipping Charge</Text>
+          <Text style={styles.label}>
+            Subtotal
+          </Text>
+
           <Text style={styles.value}>
-            {entry.shippingCustomer > 0 ? entry.shippingCustomer : "Free"}
+            {entry.subtotal}
           </Text>
         </View>
+
         <View style={styles.row}>
-          <Text style={styles.label}>Total Discount</Text>
-          <Text style={styles.value}>{entry.totalDiscount}</Text>
+          <Text style={styles.label}>
+            Shipping Charge
+          </Text>
+
+          <Text style={styles.value}>
+            {entry.shippingCustomer > 0
+              ? entry.shippingCustomer
+              : "Free"}
+          </Text>
         </View>
+
+        <View style={styles.row}>
+          <Text style={styles.label}>
+            Total Discount
+          </Text>
+
+          <Text style={styles.value}>
+            {entry.totalDiscount}
+          </Text>
+        </View>
+
         {entry.courierTax > 0 && (
           <View style={styles.row}>
-            <Text style={styles.label}>Courier Tax</Text>
-            <Text style={styles.value}>{entry.courierTax}</Text>
+            <Text style={styles.label}>
+              Courier Tax
+            </Text>
+
+            <Text style={styles.value}>
+              {entry.courierTax}
+            </Text>
           </View>
         )}
+
         <View style={[styles.row, styles.totalSection]}>
-          <Text style={styles.bold}>Total</Text>
-          <Text style={styles.bold}>
-            {entry.subtotal + entry.shippingCustomer - entry.overallDiscount}
+          <Text style={styles.totalLabel}>
+            Total
+          </Text>
+
+          <Text style={styles.totalValue}>
+            {grandTotal}
           </Text>
         </View>
       </View>
-      <View
-        style={{
-          marginTop: "auto",
-          flexDirection: "row",
-          justifyContent: "flex-end",
-        }}
-      >
-        <Text>Signature</Text>
+
+      {/* Order Note */}
+      {shouldShowNote && (
+        <View style={styles.noteSection}>
+          <Text style={styles.noteLabel}>
+            Note:
+          </Text>
+
+          <Text style={styles.noteText}>
+            {trimmedNote}
+          </Text>
+        </View>
+      )}
+
+      {/* Footer */}
+      <View style={styles.footer}>
+        <View style={styles.generatedAt}>
+          <Text style={styles.generatedAtText}>
+            Generated at
+          </Text>
+
+          <Text style={styles.generatedAtValue}>
+            {generatedAt}
+          </Text>
+        </View>
+
+        <View style={styles.signature}>
+          <Text style={styles.signatureText}>
+            Signature
+          </Text>
+        </View>
       </View>
     </View>
   );

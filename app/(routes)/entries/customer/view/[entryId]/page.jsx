@@ -59,6 +59,7 @@ export default function EditEntry({ params }) {
         setSelectedProducts(entry.products);
         setShippingMethod(entry.shippingMethod);
         setNote(entry.note);
+        setAddNoteInInvoice(Boolean(entry.addNoteInInvoice));
         setCourierTax(entry.courierTax);
         setOverallDiscount(entry.overallDiscount);
       } catch (error) {
@@ -87,6 +88,7 @@ export default function EditEntry({ params }) {
   const [toast, setToast] = useState({ show: false, message: "" });
   const [shippingMethod, setShippingMethod] = useState("Steadfast");
   const [note, setNote] = useState("");
+  const [addNoteInInvoice, setAddNoteInInvoice] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -129,6 +131,7 @@ export default function EditEntry({ params }) {
         shippingMethod,
         otherCost,
         note,
+        addNoteInInvoice,
         courierTax,
         totalQuantity,
         totalPurchasePrice,
@@ -335,6 +338,8 @@ export default function EditEntry({ params }) {
           setOtherCost={setOtherCost}
           note={note}
           setNote={setNote}
+          addNoteInInvoice={addNoteInInvoice}
+          setAddNoteInInvoice={setAddNoteInInvoice}
           courierTax={courierTax}
           setCourierTax={setCourierTax}
           overallDiscount={overallDiscount}
